@@ -17,9 +17,12 @@ Rosulek and Evans (EUROCRYPT 2015, Sect. 6): correctness, authenticity in the ra
 the protocol with ideal and with real commitments and oblivious transfers, adaptive authenticity,
 and cut-and-choose.
 
-The blueprint (the mathematics in the usual language, each result naming its Lean counterpart; the
-web version adds a dependency graph) has its source in [`blueprint/src`](blueprint/src); build it
-with `leanblueprint pdf` or `leanblueprint web`. The original plan is in [DESIGN.md](DESIGN.md).
+**Blueprint:** [web version](https://glaroton.github.io/gc-zk/blueprint/), with a
+[dependency graph](https://glaroton.github.io/gc-zk/blueprint/dep_graph_document.html), and
+[PDF](https://glaroton.github.io/gc-zk/blueprint.pdf). It gives the mathematics in the usual
+language, each result naming its Lean counterpart. **API documentation:**
+[glaroton.github.io/gc-zk/docs](https://glaroton.github.io/gc-zk/docs/). Both are rebuilt from
+`main` on every push. The original plan is in [DESIGN.md](DESIGN.md).
 
 ## What the protocol is for
 
