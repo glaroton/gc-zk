@@ -1,5 +1,7 @@
 # gc-zk: zero knowledge from garbled circuits
 
+By [@glaroton](https://github.com/glaroton).
+
 **Zero-knowledge proofs from privacy-free garbled circuits, formalized in Lean 4 and Mathlib.**
 
 A garbled circuit is an encrypted form of a Boolean circuit: each wire carries one of two random

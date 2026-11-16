@@ -16,8 +16,15 @@ decls = json.load(open(decl_path))["declarations"]
 src = open(f"{repo_dir}/README.md").read()
 lines = src.split("\n")
 title = lines[0].lstrip("# ").strip()
+# The author line under the title, `By [@handle](url).`, goes to the header.
+byline = ""
+m = re.fullmatch(r"By \[(@[\w-]+)\]\((https://[^)]+)\)\.", lines[2].strip())
+if m:
+    byline = (f'<p class="byline">By <a href="{html.escape(m.group(2))}">'
+              f'{html.escape(m.group(1))}</a></p>\n')
+    lines = lines[:2] + lines[4:]
 tagline = lines[2].strip("* ")
-# Drop title, tagline and the API documentation line: the header shows them.
+# Drop title, author, tagline and the API documentation line: the header shows them.
 body = "\n".join(l for l in lines[3:] if not l.startswith("API documentation"))
 
 out = markdown.markdown(body, extensions=["tables", "fenced_code", "toc"])
@@ -84,6 +91,7 @@ body {{ margin: 0; background: var(--bg); color: var(--fg);
 main, header > div {{ max-width: 860px; margin: 0 auto; padding: 0 16px; }}
 header {{ background: var(--head-bg); border-bottom: 1px solid var(--rule); padding: 48px 0 32px; }}
 h1 {{ font-size: 2.4rem; margin: 0 0 8px; letter-spacing: -0.01em; }}
+.byline {{ color: var(--muted); margin: 0 0 8px; }}
 .tagline {{ font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; }}
 .buttons {{ display: flex; flex-wrap: wrap; gap: 12px; }}
 .buttons a {{ font: 600 15px/1 system-ui, sans-serif; text-decoration: none; padding: 11px 16px;
@@ -111,7 +119,7 @@ footer {{ max-width: 860px; margin: 48px auto 0; padding: 24px 16px 48px; color:
 <body>
 <header><div>
 <h1>{title}</h1>
-<p class="tagline">{html.escape(tagline)}</p>
+{byline}<p class="tagline">{html.escape(tagline)}</p>
 <div class="buttons">
 <a class="primary" href="docs/">API documentation</a>
 {blueprint_links}<a href="{gh}">Source on GitHub</a>
